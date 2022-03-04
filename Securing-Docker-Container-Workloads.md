@@ -33,3 +33,15 @@ if (waitpid(child, NULL, 0) == -1) {
 }
 ```
 
+# Control Groups
+A control group is a kernel construct, which allows for limiting access to, and accounting for, the usage of the physical resources of a host system, by a group of processes.
+
+## Cgroup Subsystems
+| Subsystem | Purpose                                             |
+-------------------------------------------------------------------
+| blkio     | Controls and monitors block I/O operations          |
+| devices   | Controls access to system devices                   |
+| memory    | Controls and monitors the use of memory             |
+| pids      | Sets a limit to the number of processes in a cgroup |
+| cpu.      | Controls access to cpu cycles                       |
+| cpuset    | Pins processes to cpu cores and memory nodes        |

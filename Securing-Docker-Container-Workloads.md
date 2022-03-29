@@ -59,7 +59,7 @@ RUN addgroup -g 3000 -S http && adduser -u 3000 -S -G http http
 USER http:http
 ```
 
-## Protecting Container Filesystem
+## Protecting Container Filesystems
 Many exploits come from tampering of filesystem content therefore steps should be taken to prevent this. Containers can be started with a read-only filesystem by using the `--read-only` config flag when using `docker run`. If it is not possible to have the entire filesystem as read-only then a minimal filesystem can be used which reduces the potential attack surface available for compromise.
 
 A container can be built from scratch so that the filesystem only includes exactly what is needed to run the workload. The problem with starting from scratch is that there are is no user or group files to use for non-privileged users. To get around this we can build a container using a multiple build stages.

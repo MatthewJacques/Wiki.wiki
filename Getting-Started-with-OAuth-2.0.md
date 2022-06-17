@@ -1,0 +1,55 @@
+# Grant Types
+## Authorization Code
+* Designed for "confidential clients"
+* Best for websites with a server back end
+* Explicit user & client authentication
+
+### Authorization Request
+First step is to get the authorization code, which is normally a request to something like: `https://authserver.example.com/authorize`.
+There are some query parameters that identify the confidential client we are normally something like<br>
+`response_type=code` - Lets the authorization server know the client wants to use the authorization code flow <br>
+`client_id=s6BhdRkqt3` - Unique ID to identify the requesting client <br>
+`redirect_uri=https://client.example.com/callback` - Where the client will be redirected once finished interacting with resource owner <br>
+`state=xyz` - Recommended, will be echoed back, can be used to make sure the response was meant for us, should not be guessable <br>
+`scope=api1 api2.read` - Optional space limited string to explicitly request what permissions the client wants to do on behalf of the user. There is a default to fallback on.
+
+### Authorization Response
+The authorization response will be a redirect to the redirect_uri given in the request with query parameters that contain <br>
+`code=Sp1x10BeZQQYbYS6WxSbIA` - Physical representation that the user has given their consent <br>
+`state=xyz` - Must match the state given in the request otherwise you should probably ignore the response. Can also be used for round trip data
+
+### Token Request
+A token request will be a POST request that should look like the following
+```
+POST /token HTTP/1.1
+  Host: server.example.com
+  Content-Type: application/x-www-form-urlencoded
+  Authorization: Basic czZCaGRSa3F0MzpnWDFmQmF0M2JW (Client authentication, such as from client_id and client_secret)
+body:
+  grant_type=authoization_code
+  code=Sp1x10BeZQQYbYS6WxSbIA
+  redirect_uri=https://client.example.com/callback (Must be redirect_uri from initial authorization request)
+  client_id=s6BhdRkqt3 (Can be in body if not using Authorization header)
+  client_secret=gX1fBat3bv (Can be in body if not using Authorization header)
+```
+
+### Basic Authentication & OAuth
+OAuth Style(RFC 6749)<br>
+`Base64(urlformencode(client_id) + ':' + urlformencode(client_secret))`<br>
+
+If you are receiving a 401 response and can't understand why, some authentication servers do not use the OAuth Style authentication and still use the Basic Authentication Style<br>
+`Base64(client_id + ':' client_secret)`
+
+### Token Response
+If all is ok a 200 response with some JSON that will look like the following
+```
+HTTP/1.1 200 OK
+  Content-Type: application/json
+body:
+{
+  "access_token": "2YotnFZFEjr1zCsicMWpAA",
+  "token_type": "Bearer",
+  "expires_in": 3600 (in seconds)
+  "scope": "api2.read" (optional if user consented to all requests scopes, if only partial consent that scope will be included)
+}
+```

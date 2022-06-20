@@ -79,3 +79,37 @@ The authorization response will be a redirect to the redirect_uri given in the r
 * Access tokens are exposed to resource owner
 * Access tokens accessible to third-party JavaScript
 * No validation that access tokens are intended for client
+
+## Client Credentials
+* Designed for client applications who are the resource owner
+* Best for machine-to-machine communication
+* Requires client authentication
+
+### Token Request
+```
+POST /token HTTP/1.1
+  Host: server.example.com
+  Content-Type: application/x-www-form-url-encoded
+  Authorization: Basic czZCaGRSa3F0MzpnWDFmQmF0M2JW
+body:
+  grant_type=client_credentials
+  scope=api1 api2.read
+```
+
+### Token Response
+```
+HTTP/1.1 200 OK
+  Content-Type: application/json
+body:
+{
+  "access_token": "2YotnFZFEjr1zCsicMWpAA",
+  "token_type": "Bearer",
+  "expires_in": 3600 (in seconds)
+  "scope": "api2.read" (optional if user consented to all requests scopes, if only partial consent that scope will be included)
+}
+```
+
+### Differences with API Keys/HTTP Basic Authentication
+* Not sending the credentials with every request
+* Access tokens
+* Timed access without manual input

@@ -113,3 +113,50 @@ body:
 * Not sending the credentials with every request
 * Access tokens
 * Timed access without manual input
+
+# Refresh Tokens
+* Can be swapped for new access tokens
+* Allows for long-lived access
+* Highly confidential
+* User should be informed that refresh tokens are being requested
+
+## Authorization Request
+In the scope of the authorization request, `offline_access` should be added to allow for a refresh token to be returned. The user should be asked for consent every time a refresh token is requested, even if they have consented in the past.
+
+## Token Response
+```
+HTTP/1.1 200 OK
+  Content-Type: application/json
+body:
+{
+  "access_token": "2YotnFZFEjr1zCsicMWpAA",
+  "token_type": "Bearer",
+  "expires_in": 3600, (in seconds)
+  "refresh_token": "tGzv3JOkF0XG5Qx2T1KWIA",
+  "scope": "api2.read offline_access" (optional if user consented to all requests scopes, if only partial consent that scope will be included)
+}
+```
+
+## Refresh Token Request
+```
+POST /token HTTP/1.1
+  Host:: server.example.com
+  Authorization: Basic czZCaGRSa3F0MzpnWDFmQmF0M2JW
+  Content-Type: application/x-www-form-urlencoded
+body:
+  grant_type=refresh_token
+  refresh_token=tGzv3JOkF0XG5Qx2T1KWIA
+  scope=api1
+```
+
+## Refresh Token Response
+```
+HTTP/1.1 200 OK
+  Content-Type: application/json
+body:
+  "access_token": "5BaFFasdfrje2aCsicoiJefn",
+  "token_type": "Bearer",
+  "expires_in": 3600,
+  "refresh_token": 9oih321s0i2xnoutnsglr",
+  "scope": "api2.read offline_access"
+```

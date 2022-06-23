@@ -160,3 +160,20 @@ body:
   "refresh_token": 9oih321s0i2xnoutnsglr",
   "scope": "api2.read offline_access"
 ```
+
+# Best Practices for Native Applications
+Native applications are classed as public clients as they run on desktop or mobile. The implicit flow should not be used for native applications. The tokens will be visible to every other application on that device. Authorization Code with PKCE should be used for Native Applications. Private URI schemes can also be used to try and protect the redirect uris.
+
+## PKCE
+PKCE is method of making sure the client requesting a token is the same client that requested the authorization code. This is done by the client generating a random code verifier and transforming it into a code challenge. This code challenge is then send with the authorization request. When the client then requests a token, the code verifier is sent with this request which the authorization server can check the transformation to see if the code challenge and code verifier match.
+
+# Best Practices for Browser-Based Applications
+Browser-based applications do not have any secure storage and due to the developer tools built in to the browser any code or network traffic can be inspected to see if there are any secrets. This is why Authorization Code with PKCE is recommended.
+
+## SameSite Cookies
+SameSite cookies can be used instead of OAuth, this is due to the requests only being able to be sent from the same site for example
+github.com -> github.com/api
+g1thub.com x github.com/api
+
+## Backend for Frontend
+The previous two approaches can be combined to create a backend for frontend approach. This can be useful when there are many different apps on different domains. This can be achieved by using SameSite cookies to access a single API which can handle the authorization code flow. Using this approach, access tokens can be stored in the middle-man API, making them more secure.

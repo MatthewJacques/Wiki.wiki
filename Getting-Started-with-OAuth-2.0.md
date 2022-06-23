@@ -177,3 +177,32 @@ g1thub.com x github.com/api
 
 ## Backend for Frontend
 The previous two approaches can be combined to create a backend for frontend approach. This can be useful when there are many different apps on different domains. This can be achieved by using SameSite cookies to access a single API which can handle the authorization code flow. Using this approach, access tokens can be stored in the middle-man API, making them more secure.
+
+# OpenID Connect
+OpenID Connect is an identity layer on top of OAuth2.0 which formalizes some OAuth ambiguity. The Authorization server becomes an Identity Provider.
+
+## Identity Access
+When using OpenId Connect there is another protected resource within in the system which is an API typically within the Identity Provider called the UserInfo endpoint. When this endpoint is called using an access token obtained by using OpenID Connect, the claims about the delegated user are returned.
+
+## Identity Token
+This is a new type of token that is returned via the authorization and requests. While an access token provides access to a protected resource an identity token describes the authentication event itself. An identity token is always a JWT.
+
+### Payload
+```
+{
+  "nbf": 1535215761 (when token should not be used before)
+  "exp": 1535216061 (when the token expires)
+  "iat": 1535215761 (when it was issued)
+  "auth_time": 1535215753 (when the end user authenticated)
+  "iss": "http://localhost:5000" (who issued the token)
+  "aud": "oidc_client" (the intended audience)
+  "nonce": "..." (similar to state from access token, verifiable due to digital signature)
+  "at_hash": hash that could contain things like a access token if issued at the same time)
+  "sub": "..." (unique identifier of the user)
+  "idp": "local" (identity provider that issued the identity)
+  "amr": [ "pwd" ] (authentication method reference, how user authenticated)
+}
+```
+
+### Hybrid Flow
+OpenID Connect allows the request of a identity token at the same time of requesting an authorization code.

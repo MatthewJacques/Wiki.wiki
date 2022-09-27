@@ -33,5 +33,5 @@ Declares approved sources of content that can run on the page, also specifies ho
 
 # Tools for Working with Browser Headers
 [securityheaders.io](securityheaders.io) - Analyse security headers of a website<br>
-[CSP-Fiddler-Extension](https://github.com/david-risney/CSP-Fiddler-Extension) - Generate CSP from your resources using Fiddler<br>
+[david-risney/CSP-Fiddler-Extension](https://github.com/david-risney/CSP-Fiddler-Extension) - Generate CSP from your resources using Fiddler<br>
 [report-uri.io](report-uri.io) - Retrieve CSP reports either from live CSP or from the report only header to help build your CSP header

@@ -26,6 +26,7 @@ Declares approved sources of content that can run on the page, also specifies ho
 
 ## Declaring Content Sources
 | Keywords | Hosts                   |
+| -------- | ----------------------- |
 | *        | https://othersite.com   |
 | none     | https://*.othersite.com |
 | self     | http:                   |
